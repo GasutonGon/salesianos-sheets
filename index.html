@@ -194,8 +194,8 @@ footer{background:#1b1038;border-top:4px solid #e91e8c;color:#cfd6e6;padding:28p
 </div></section>
 
 <section class="alt" id="categorias"><div class="wrap">
-<h2>Categorías y aportes solidarios</h2><p class="sub">Aporte solidario por período: $1.500 sugeridos, podés aportar hasta $5.000. Elegís los períodos que abonás (octubre, noviembre, diciembre 2026), transferís y subís el comprobante para que Administración lo confirme.</p>
-<div class="grid">
+<h2>Categorías y aportes solidarios</h2><p class="sub" id="cat-sub">Aporte solidario por período: $1.500 sugeridos, podés aportar hasta $5.000. Elegís los períodos que abonás (octubre, noviembre, diciembre 2026), transferís y subís el comprobante para que Administración lo confirme.</p>
+<div class="grid" id="cat-grid">
 <div class="card"><h3>Salesianos</h3><div class="price">$1.500<span class="mut"> / período</span></div><p class="mut">Aporte solidario sugerido. Podés aportar hasta $5.000 por período.</p><a class="btn app" href="#">Quiero aportar</a></div>
 <div class="card"><h3>Salesianos +30</h3><div class="price">$1.500<span class="mut"> / período</span></div><p class="mut">Aporte solidario sugerido. Podés aportar hasta $5.000 por período.</p><a class="btn app" href="#">Quiero aportar</a></div>
 <div class="card"><h3>Salesianos B</h3><div class="price">$1.500<span class="mut"> / período</span></div><p class="mut">Aporte solidario sugerido. Podés aportar hasta $5.000 por período.</p><a class="btn app" href="#">Quiero aportar</a></div>
@@ -241,7 +241,7 @@ footer{background:#1b1038;border-top:4px solid #e91e8c;color:#cfd6e6;padding:28p
 <div class="fx"><b>17:15</b><span>La Paz vs Sol de América</span><b>18:15</b><span>Sarmiento Am. vs Gigantes B</span><b>19:15</b><span class="me">Estudiantes U17 vs Salesianos</span></div>
 <a class="btn" target="_blank" rel="noopener" href="https://copafacil.com/copadesarrollodb">Seguir el torneo en vivo</a></div></div>
 <div class="grid">
-<div class="card"><small class="mut">Noviembre 2026</small><h3>Nueva modalidad de ingreso</h3><p class="mut">Registrate en tu categoría: Salesianos, Salesianos +30 o Salesianos B. El aporte solidario es de $1.500 por período (podés aportar hasta $5.000), por transferencia y con comprobante online.</p><a class="btn app" href="#">Inscribirme</a></div>
+<div class="card"><small class="mut">Noviembre 2026</small><h3>Nueva modalidad de ingreso</h3><p class="mut" id="nm-txt">Registrate en tu categoría: Salesianos, Salesianos +30 o Salesianos B. El aporte solidario es de $1.500 por período (podés aportar hasta $5.000), por transferencia y con comprobante online.</p><a class="btn app" href="#">Inscribirme</a></div>
 <div class="card"><small class="mut">Noviembre 2026</small><h3>Ya está la tienda de Salesianos</h3><p class="mut">Reservá la camiseta blanca, el short y la remera Premach de Salesianos y coordiná el retiro por WhatsApp.</p><a class="btn" href="#tienda">Ver la tienda</a></div>
 <div class="card"><small class="mut">Siempre</small><h3>Seguinos en Instagram</h3><p class="mut">Fotos, videos, resultados y toda la vida de Salesianos en @salesianosbasketball.</p><a class="btn" id="ig2" target="_blank" rel="noopener" href="#">Ir a Instagram</a></div>
 </div></div></section>
@@ -261,6 +261,7 @@ footer{background:#1b1038;border-top:4px solid #e91e8c;color:#cfd6e6;padding:28p
 <div class="fcopy">© 2026 Salesianos Formosa Basquet. Todos los derechos reservados.</div>
 </div></footer>
 
+<script src="config.js"></script>
 <script>
 const CLUB={name:'SALESIANOS FORMOSA BASQUET',wa:'5493705282811',address:'Brandsen 929, P3600FDC Formosa, Argentina',
 app:'./aportes/',ig:'https://www.instagram.com/salesianosbasketball/'};
@@ -407,4 +408,24 @@ if(!('IntersectionObserver' in window))return;
 cs.forEach(c=>c.classList.add('rv'));
 const rev=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const c=en.target,i=+c.style.getPropertyValue('--i');rev.unobserve(c);c.classList.add('in');setTimeout(()=>c.classList.remove('rv','in'),900+i*120);if(!touch.matches&&!RM)setTimeout(()=>{c.classList.add('hot');setTimeout(()=>c.classList.remove('hot'),1200)},500+i*260)}),{threshold:.25});cs.forEach(c=>rev.observe(c));
 const hot=new IntersectionObserver(es=>{if(!touch.matches)return;es.forEach(en=>en.target.classList.toggle('hot',en.isIntersecting))},{rootMargin:'-42% 0px -42% 0px'});cs.forEach(c=>hot.observe(c))})();
-</script></body></html>
+</script><script>
+/* Categorías y aportes: se leen de la administración (Configuración y Categorías), así que al cambiarlos se actualizan solos */
+(function(){
+const $=s=>document.querySelector(s),MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const money=n=>'$'+String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mm=p=>MES[+p.slice(5)-1]+' '+p.slice(0,4);
+function perTxt(ps){ps=ps||[];if(!ps.length)return'';if(ps.length>4)return'desde '+mm(ps[0])+' hasta '+mm(ps[ps.length-1]);const g=[];ps.forEach(p=>{const y=p.slice(0,4);let x=g[g.length-1];if(!x||x.y!==y){x={y:y,m:[]};g.push(x)}x.m.push(MES[+p.slice(5)-1])});return g.map(x=>x.m.join(', ')+' '+x.y).join(' y ')}
+function apply(C){
+  if(!C||!Array.isArray(C.categorias)||!C.categorias.length)return;
+  const cats=C.categorias,max=money(C.max_periodo||5000),pr=cats.map(c=>Number(c.aporte_sugerido)),mn=Math.min.apply(null,pr),mx=Math.max.apply(null,pr),sug=mn===mx?money(mn):'desde '+money(mn);
+  const sub=$('#cat-sub'),grid=$('#cat-grid'),nm=$('#nm-txt'),per=perTxt(C.periodos);
+  if(sub)sub.textContent='Aporte solidario por período: '+sug+' sugeridos, podés aportar hasta '+max+'.'+(per?' Elegís los períodos que abonás ('+per+'), transferís y subís el comprobante para que Administración lo confirme.':' Transferís y subís el comprobante para que Administración lo confirme.');
+  if(grid)grid.innerHTML=cats.map(c=>'<div class="card"><h3>'+esc(c.nombre)+'</h3><div class="price">'+money(c.aporte_sugerido)+'<span class="mut"> / período</span></div><p class="mut">Aporte solidario sugerido. Podés aportar hasta '+max+' por período.</p><a class="btn app" href="./aportes/">Quiero aportar</a></div>').join('');
+  if(nm){const n=cats.map(c=>esc(c.nombre)),lista=n.length>1?n.slice(0,-1).join(', ')+' o '+n[n.length-1]:n[0];nm.innerHTML='Registrate en tu categoría: '+lista+'. El aporte solidario es '+(mn===mx?'de ':'desde ')+sug.replace('desde ','')+' por período (podés aportar hasta '+max+'), por transferencia y con comprobante online.'}
+}
+try{apply(JSON.parse(localStorage.getItem('sal_cfg_v1')))}catch(e){}
+if(window.GAS_URL&&typeof gas==='function')gas('GET','/public/config').then(r=>r.json()).then(j=>{if(j&&j.ok!==false&&Array.isArray(j.categorias)){try{localStorage.setItem('sal_cfg_v1',JSON.stringify({categorias:j.categorias,max_periodo:j.max_periodo,periodos:j.periodos}))}catch(e){}apply(j)}}).catch(function(){});
+})();
+</script>
+</body></html>

@@ -105,6 +105,7 @@ const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Se
 const ml=m=>MES[+m.slice(5,7)-1]+' '+m.slice(0,4);
 const CHIP={Aprobado:['ok','Aprobado'],Pendiente:['rv','En revisión'],Rechazado:['re','Rechazado']};
 const chip=e=>{const c=CHIP[e]||['none',e];return `<span class="chip ${c[0]}">${c[1]}</span>`};
+const sug=()=>{const v=((CFG&&CFG.categorias)||[]).map(c=>Number(c.aporte_sugerido)).filter(Boolean);if(!v.length)return money(1500);const mn=Math.min.apply(null,v),mx=Math.max.apply(null,v);return mn===mx?money(mn):'desde '+money(mn)};
 let CFG=null,DEMO=false,PRE='',view='insc',tm;
 /* ---------- conexión con el servidor (o vista previa con datos de ejemplo) ---------- */
 async function call(method,path,body){
@@ -143,7 +144,7 @@ function nav(){$('#nav').innerHTML=tabs.map(t=>`<button class="${view===t[0]||(t
 function draw(){nav();$('#app').innerHTML=(DEMO?'<div class="demo">Vista previa con datos de ejemplo: no se guarda nada.</div>':'')+({insc,mis,pag:pagar})[view]()}
 /* ---------- inscripción: categoría, subcategorías o ambas ---------- */
 let SUBSEL=new Set(),CATSEL='';
-function insc(){return `<div class="card"><h3>Aporte solidario por período</h3><p class="mut" style="margin:0">1) Registrate · 2) Elegí los períodos que abonás (sugerido ${money(CFG.categorias[0]?.aporte_sugerido||1500)} por período, hasta ${money(CFG.max_periodo)}) · 3) Transferí y subí el comprobante · 4) Administración lo confirma. Cada mes te recordamos abonar.</p></div>
+function insc(){return `<div class="card"><h3>Aporte solidario por período</h3><p class="mut" style="margin:0">1) Registrate · 2) Elegí los períodos que abonás (sugerido ${sug()} por período, hasta ${money(CFG.max_periodo)}) · 3) Transferí y subí el comprobante · 4) Administración lo confirma. Cada mes te recordamos abonar.</p></div>
 <h2>Registrate</h2><div class="card"><label>Apellido y nombre</label><input id="n" autocomplete="name" placeholder="Ej: Pérez, Juan">
 <label>DNI (solo números, hasta 9 dígitos)</label><input id="d" inputmode="numeric" autocomplete="off" value="${esc(PRE)}" placeholder="Ej: 40123456" oninput="digits(this,9)">
 <label>WhatsApp (10 dígitos, sin 0, 15 ni +54)</label><input id="t" inputmode="numeric" autocomplete="tel-national" placeholder="Ej: 3704508819" oninput="digits(this,10)">
