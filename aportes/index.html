@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Salesianos Formosa Basquet · Aportes solidarios</title>
+<style>
+
+:root{--bg:#fff;--fg:#1b1b1f;--mut:#6b6f76;--card:#f4f5f7;--bd:#dfe1e5;--ac:#d6126f;--cy:#30bcf1;--ok:#2b8a3e;--wa:#e67700;--er:#c92a2a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161a;--fg:#ececef;--mut:#9a9ea6;--card:#202228;--bd:#33363d}}
+:root[data-theme="dark"]{--bg:#15161a;--fg:#ececef;--mut:#9a9ea6;--card:#202228;--bd:#33363d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(90deg,#e0154c,#e91e8c 45%,#7b3fe4);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px}header img{width:44px;height:44px}header h1{margin:0;font-size:18px}header p{margin:0;font-size:12px;opacity:.9}
+nav{display:flex;gap:6px;padding:10px 12px;flex-wrap:wrap;border-bottom:1px solid var(--bd)}
+nav button,.btn{border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:8px 12px;border-radius:8px;font:inherit;cursor:pointer}
+nav button.on,.btn.p{background:linear-gradient(90deg,#e91e8c,#7b3fe4);color:#fff;border-color:transparent}
+main{max-width:920px;margin:0 auto;padding:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--cy);border-radius:12px;padding:14px}
+.card h3{margin:0 0 4px}.price{font-size:24px;font-weight:700;color:var(--ac)}.mut{color:var(--mut);font-size:13px}
+input,select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;margin:3px 0 8px}
+input[type=checkbox]{width:auto}label{font-size:12px;color:var(--mut)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px}th,td{padding:8px;border-bottom:1px solid var(--bd);text-align:left;font-size:14px}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;color:#fff;white-space:nowrap}
+.ok{background:var(--ok)}.rv{background:var(--wa)}.re{background:var(--er)}.db{background:#6c4ab6}.none{color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.note{font-size:12px;color:var(--mut);margin-top:12px}
+.bank{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:8px 0}.bank b{display:block;font-size:15px;word-break:break-all}
+.cv{max-width:100%;max-height:260px;border-radius:8px;border:1px solid var(--bd);margin:8px 0;display:block}
+.ptiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:8px 0 10px}
+.ptile{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px 10px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--fg);cursor:pointer;text-align:center;user-select:none;transition:background .15s,box-shadow .15s,border-color .15s}
+.ptile input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ptile b{font-size:15px}.ptile span{font-size:12px;color:var(--mut)}
+.ptile .ck{position:absolute;top:7px;right:7px;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--bd)}
+.ptile.on{background:linear-gradient(135deg,#e91e8c,#7b3fe4);border-color:transparent;color:#fff;box-shadow:0 4px 12px #e91e8c44}
+.ptile.on span{color:#ffffffd0}.ptile.on .ck{background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6126f' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>") center/12px no-repeat;border-color:#fff}
+.ptile.dis{opacity:.6;cursor:not-allowed}.ptile.dis input{cursor:not-allowed}.ptile em{font-style:normal;font-size:11px;font-weight:700;color:var(--ok)}
+.ptile:focus-within{outline:2px solid var(--cy);outline-offset:2px}
+.per[hidden]{display:none}.pamts .per{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:4px 10px;margin:6px 0}
+.nf{border-top-color:var(--ac);margin:10px 0}
+.per{display:flex;gap:8px;align-items:center;margin:2px 0}.per .pl{flex:1;display:flex;gap:8px;align-items:center;color:var(--fg);font-size:14px}.per input.pa{width:120px;margin:3px 0}.tot2{display:flex;justify-content:space-between;font-size:18px;padding:8px 0}
+.pi{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--bg)}.pt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px}
+.owe{border-top-color:var(--wa);margin:10px 0}.okline{color:var(--ok);font-weight:600}
+.ok-end{text-align:center;padding:10px 4px}.tick{width:76px;height:76px;border-radius:50%;background:var(--ok);margin:4px auto 12px;display:flex;align-items:center;justify-content:center;animation:pop .35s ease-out}.tick svg{width:44px;height:44px}@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+dialog{border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--fg);max-width:640px;width:calc(100% - 24px);padding:14px}dialog::backdrop{background:#0009}
+.v{font-size:20px;font-weight:700;color:var(--ac)}
+.lk{background:none;border:0;padding:0;color:var(--ac);font:inherit;text-decoration:underline;cursor:pointer}
+
+.demo{background:#fff3cd;color:#664d03;border:1px solid #ffe69c;padding:8px 12px;border-radius:8px;font-size:13px;margin:0 0 12px}
+.subs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.sub{border:1.5px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:99px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s}.sub[aria-pressed="true"]{background:linear-gradient(90deg,#e91e8c,#7b3fe4);color:#fff;border-color:transparent}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--bd);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+</style>
+<style id="pro">
+/* Rediseño profesional: solo estilos, la lógica no cambia */
+:root{--sh:0 1px 2px #1b1b1f0f,0 4px 16px #1b1b1f0f;--sh2:0 8px 28px #e91e8c26;--r:14px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ac:#ff6fb5;--sh:0 1px 2px #0006,0 4px 16px #0004}}
+:root[data-theme="dark"]{--ac:#ff6fb5;--sh:0 1px 2px #0006,0 4px 16px #0004}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+header{position:relative;padding:18px max(16px,calc((100% - 920px)/2 + 14px));gap:14px;background:radial-gradient(120% 220% at 100% 0,#7b3fe4 0,transparent 55%),linear-gradient(100deg,#e0154c,#e91e8c 55%,#b8269f)}
+header img{width:52px;height:52px;object-fit:contain;border-radius:14px;background:#fff;padding:4px;box-shadow:0 4px 14px #0003}
+header h1{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+header p{margin-top:3px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
+nav{position:sticky;top:0;z-index:20;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding:10px max(14px,calc((100% - 920px)/2 + 14px));background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border-radius:99px;padding:9px 16px;font-weight:600;font-size:14px;white-space:nowrap;background:transparent;border-color:transparent;color:var(--mut);transition:background .2s,color .2s,box-shadow .2s}
+nav button:hover{background:var(--card);color:var(--fg)}
+nav button.on{background:linear-gradient(100deg,#e91e8c,#7b3fe4);color:#fff;box-shadow:0 6px 16px #e91e8c40}
+main{padding:22px 14px 8px}
+.btn{min-height:42px;padding:9px 16px;border-radius:12px;font-weight:600;transition:transform .15s,box-shadow .2s,filter .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px);border-color:var(--ac);box-shadow:var(--sh)}
+.btn.p:hover{filter:brightness(1.07);box-shadow:var(--sh2)}
+.btn:active{transform:none}.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+button:focus-visible,input:focus-visible,select:focus-visible,.lk:focus-visible,summary:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.card{border-radius:var(--r);padding:18px;box-shadow:var(--sh);transition:box-shadow .25s,transform .25s}
+.grid>.card:hover{box-shadow:var(--sh2);transform:translateY(-2px)}
+.card h3{font-size:17px;font-weight:700;letter-spacing:-.005em;margin:0 0 6px}
+.price{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.mut{line-height:1.5}
+input,select{min-height:44px;padding:10px 12px;border-radius:12px;transition:border-color .2s,box-shadow .2s}
+input:hover,select:hover{border-color:var(--mut)}
+input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px #e91e8c26}
+label{font-size:13px;font-weight:600}
+.tw{border:1px solid var(--bd);border-radius:var(--r);background:var(--bg);box-shadow:var(--sh)}
+table{min-width:560px}th{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:var(--card);white-space:nowrap;padding:12px 14px}
+td{padding:12px 14px}tbody tr{transition:background .15s}tbody tr:hover{background:color-mix(in srgb,var(--ac) 6%,transparent)}tr:last-child td{border-bottom:0}
+.chip{padding:3px 11px;font-weight:600;letter-spacing:.01em;box-shadow:inset 0 0 0 1px #0000001a}
+.bank>*{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+.ptile{border-radius:14px}.ptile:hover:not(.dis):not(.on){border-color:var(--ac);transform:translateY(-2px);box-shadow:var(--sh)}
+.pi{border-radius:12px}.note{line-height:1.5}
+dialog{border-radius:18px;box-shadow:0 24px 70px #0006;padding:18px}dialog::backdrop{background:#0b0b1099;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+footer{max-width:920px;margin:28px auto 0;padding:20px 14px calc(22px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bd);text-align:center;font-size:13px;color:var(--mut)}
+@media (max-width:560px){main{padding:16px 12px 4px}.card{padding:14px}header h1{font-size:18px}header img{width:46px;height:46px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<header><img src="data:image/webp;base64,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" alt="Escudo"><div><h1>Salesianos Formosa Basquet</h1><p>Aportes solidarios</p></div></header>
+<nav id="nav"></nav><main id="app"><p class="mut">Cargando…</p></main>
+<footer><p style="margin:0 0 6px"><a class="lk" href="../">← Volver al sitio de Salesianos</a></p>© 2026 Salesianos Formosa Basquet. Todos los derechos reservados.</footer>
+<script src="../config.js"></script>
+<script>
+const API='/api/public';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const money=n=>'$'+Number(n).toLocaleString('es-AR'),fd=d=>String(d||'').slice(0,10).split('-').reverse().join('/');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const ml=m=>MES[+m.slice(5,7)-1]+' '+m.slice(0,4);
+const CHIP={Aprobado:['ok','Aprobado'],Pendiente:['rv','En revisión'],Rechazado:['re','Rechazado']};
+const chip=e=>{const c=CHIP[e]||['none',e];return `<span class="chip ${c[0]}">${c[1]}</span>`};
+let CFG=null,DEMO=false,PRE='',view='insc',tm;
+/* ---------- conexión con el servidor (o vista previa con datos de ejemplo) ---------- */
+async function call(method,path,body){
+  if(DEMO)return mock(method,path,body);
+  const r=await gas(method,'/public'+path,body);
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!j)throw new Error('Sin respuesta del servidor');
+  if(!r.ok||j.ok===false){const e=new Error(j.error||'Error');e.status=r.status;throw e}
+  return j}
+/* Datos de ejemplo: solo se usan si no hay servidor (vista previa). */
+const M={cfg:{ok:true,banco:{titular:'Titular de ejemplo',alias:'alias.ejemplo',cbu:'0000000000000000000000'},inicio:'2026-10',max_periodo:5000,hoy:'2026-11-28',periodos:['2026-10','2026-11','2026-12'],
+ categorias:[{id:1,nombre:'Salesianos',aporte_sugerido:1500},{id:2,nombre:'Salesianos +30',aporte_sugerido:1500},{id:3,nombre:'Salesianos B',aporte_sugerido:1500}],
+ subcategorias:[{id:1,nombre:'Superliga'},{id:2,nombre:'Maxi'},{id:3,nombre:'Comisión Directiva'},{id:4,nombre:'Liga Formoseña'},{id:5,nombre:'Otros'}]},
+ jug:{'40111222':{nombre:'Pérez, J.',categoria:'Salesianos',subcategorias:['Maxi'],aporte_sugerido:1500,pagos:[{id:1,fecha_pago:'2026-10-05',forma_pago:'Transferencia',estado:'Aprobado',importe_total:3000,periodos:[{periodo:'2026-10',importe:1500},{periodo:'2026-11',importe:1500}]}]}}};
+async function mock(m,p,b){
+  const err=(s,t)=>{const e=new Error(t);e.status=s;throw e};
+  if(p==='/config')return M.cfg;
+  if(p==='/estado'){const j=M.jug[b.dni];if(!j)err(404,'DNI no encontrado');return{ok:true,...j}}
+  if(p==='/jugadores'){if(M.jug[b.dni])err(409,'Ese DNI ya está registrado');const c=M.cfg.categorias.find(x=>x.id==b.categoria_id);
+    M.jug[b.dni]={nombre:b.apellido_nombre.split(',')[0]+', '+(b.apellido_nombre.split(',')[1]||' ').trim()[0]+'.',categoria:c?c.nombre:null,subcategorias:M.cfg.subcategorias.filter(s=>(b.subcategoria_ids||[]).includes(s.id)).map(s=>s.nombre),aporte_sugerido:c?c.aporte_sugerido:1500,pagos:[]};return{ok:true,codigo:'0001'}}
+  if(p==='/pagos'){const j=M.jug[b.dni];if(!j)err(404,'DNI no encontrado');const tot=b.periodos.reduce((a,x)=>a+x.importe,0);j.pagos.unshift({id:Date.now(),fecha_pago:M.cfg.hoy,forma_pago:'Transferencia',estado:'Pendiente',importe_total:tot,periodos:b.periodos});return{ok:true,total:tot}}
+  err(404,'No encontrado')}
+/* ---------- utilidades ---------- */
+const rd=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(new Error('No se pudo leer el archivo'));r.readAsDataURL(f)});
+async function fileData(f){if(f.type==='application/pdf'){if(f.size>1.8e6)throw new Error('El PDF supera 1,8 MB');return rd(f)}
+if(!f.type.startsWith('image/'))throw new Error('Subí una imagen o un PDF');
+const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('No se pudo leer la imagen'));i.src=URL.createObjectURL(f)});
+const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72)}
+function cp(b,t){const o=b.textContent,ok=()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent=o,1600)};
+const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){b.textContent='Copialo a mano'}a.remove()};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+const digits=(el,n)=>{el.value=el.value.replace(/\D/g,'').slice(0,n)};
+/* ---------- navegación ---------- */
+const tabs=[['insc','Inscripción'],['mis','Mis aportes']];
+function nav(){$('#nav').innerHTML=tabs.map(t=>`<button class="${view===t[0]||(t[0]==='mis'&&view==='pag')?'on':''}" onclick="view='${t[0]}';draw()">${t[1]}</button>`).join('')}
+function draw(){nav();$('#app').innerHTML=(DEMO?'<div class="demo">Vista previa con datos de ejemplo: no se guarda nada.</div>':'')+({insc,mis,pag:pagar})[view]()}
+/* ---------- inscripción: categoría, subcategorías o ambas ---------- */
+let SUBSEL=new Set(),CATSEL='';
+function insc(){return `<div class="card"><h3>Aporte solidario por período</h3><p class="mut" style="margin:0">1) Registrate · 2) Elegí los períodos que abonás (sugerido ${money(CFG.categorias[0]?.aporte_sugerido||1500)} por período, hasta ${money(CFG.max_periodo)}) · 3) Transferí y subí el comprobante · 4) Administración lo confirma. Cada mes te recordamos abonar.</p></div>
+<h2>Registrate</h2><div class="card"><label>Apellido y nombre</label><input id="n" autocomplete="name" placeholder="Ej: Pérez, Juan">
+<label>DNI (solo números, hasta 9 dígitos)</label><input id="d" inputmode="numeric" autocomplete="off" value="${esc(PRE)}" placeholder="Ej: 40123456" oninput="digits(this,9)">
+<label>WhatsApp (10 dígitos, sin 0, 15 ni +54)</label><input id="t" inputmode="numeric" autocomplete="tel-national" placeholder="Ej: 3704508819" oninput="digits(this,10)">
+<label>Email</label><input id="e" type="email" autocomplete="email">
+<label>Categoría</label><select id="c" onchange="CATSEL=this.value"><option value="">Sin categoría</option>${CFG.categorias.map(c=>`<option value="${c.id}" ${String(c.id)===CATSEL?'selected':''}>${esc(c.nombre)}</option>`).join('')}</select>
+<label>Subcategorías (podés elegir una o varias)</label><div class="subs">${CFG.subcategorias.map(s=>`<button type="button" class="sub" aria-pressed="${SUBSEL.has(s.id)}" onclick="togSub(${s.id},this)">${esc(s.nombre)}</button>`).join('')}</div>
+<p class="mut" style="margin:0 0 8px">Elegí una categoría, una subcategoría o ambas.</p>
+<label style="display:flex;gap:8px;align-items:flex-start;color:var(--fg)"><input id="cn" type="checkbox" style="margin-top:3px"><span>Acepto que Salesianos Formosa Basquet trate mis datos solo para gestionar los aportes y las actividades.</span></label>
+<button class="btn p" onclick="reg()">Registrarme</button><div id="rm" class="mut" style="margin-top:8px"></div></div><div id="f"></div>`}
+function togSub(id,b){SUBSEL.has(id)?SUBSEL.delete(id):SUBSEL.add(id);b.setAttribute('aria-pressed',SUBSEL.has(id))}
+async function reg(){const g=x=>$('#'+x).value.trim(),m=$('#rm');
+if(!g('n')||!g('d')||!g('t')||!g('e')){m.textContent='Completá nombre, DNI, WhatsApp y email';return}
+if(!/^\d{7,9}$/.test(g('d'))){m.textContent='El DNI debe tener entre 7 y 9 números, sin puntos';return}
+if(!/^\d{10}$/.test(g('t'))||/^(0|54|15)/.test(g('t'))){m.textContent='El WhatsApp debe tener 10 números, sin 0, 15 ni +54 (ej: 3704508819)';return}
+if(!g('c')&&!SUBSEL.size){m.textContent='Elegí una categoría, una subcategoría o ambas';return}
+if(!$('#cn').checked){m.textContent='Necesitamos tu consentimiento para continuar';return}
+m.textContent='Registrando…';
+try{await call('POST','/jugadores',{apellido_nombre:g('n'),dni:g('d'),whatsapp:g('t'),email:g('e'),categoria_id:g('c')?+g('c'):null,subcategoria_ids:[...SUBSEL],consentimiento:true});
+const dni=g('d'),cat=CFG.categorias.find(c=>String(c.id)===g('c'));SUBSEL=new Set();CATSEL='';PRE='';
+$('#app').innerHTML=(DEMO?'<div class="demo">Vista previa con datos de ejemplo: no se guarda nada.</div>':'')+`<div class="card"><h3>✅ Registro creado</h3><p style="margin:0">Ahora transferí tu aporte y subí el comprobante.</p></div>`+payBox(dni,cat?cat.aporte_sugerido:CFG.categorias[0]?.aporte_sugerido||1500,{});window.scrollTo({top:0,behavior:'smooth'})}
+catch(e){m.textContent=e.message||'No se pudo conectar'}}
+/* ---------- pago: períodos a abonar + comprobante ---------- */
+const perRows=(id,amount,taken)=>`<div class="ptiles">${CFG.periodos.map(m=>{const t=taken&&taken[m];return `<label class="ptile${t?' dis':''}"><input type="checkbox" class="pc-${id}" value="${m}" onchange="tot('${id}')" ${t?'disabled':''}><b>${MES[+m.slice(5)-1]}</b><span>${m.slice(0,4)}</span>${t?`<em>${t==='Aprobado'?'Pagado':'En revisión'}</em>`:'<i class="ck" aria-hidden="true"></i>'}</label>`}).join('')}</div><div class="pamts">${CFG.periodos.map(m=>`<div class="per" id="${id}_r_${m}" hidden><span class="pl">${ml(m)}</span><span class="mut">Importe</span><input type="number" class="pa" id="${id}_${m}" min="1" max="${CFG.max_periodo}" step="1" value="${amount}" oninput="tot('${id}')" aria-label="Importe ${ml(m)}"></div>`).join('')}</div>`;
+function tot(id){let s=0;$$('.pc-'+id).forEach(c=>{const on=c.checked;c.closest('.ptile').classList.toggle('on',on);const r=$('#'+id+'_r_'+c.value);if(r)r.hidden=!on;if(on)s+=+$('#'+id+'_'+c.value).value||0});const e=$('#'+id+'_t');if(e)e.textContent=money(s)}
+function perSel(id){const L=[];let err='';$$('.pc-'+id).forEach(c=>{if(!c.checked)return;const v=+$('#'+id+'_'+c.value).value;if(!Number.isInteger(v)||v<1||v>CFG.max_periodo)err='El importe de '+ml(c.value)+' debe ser un número entero entre $1 y '+money(CFG.max_periodo);L.push({periodo:c.value,importe:v})});if(!L.length&&!err)err='Elegí al menos un período';return{L,err}}
+function payBox(dni,amount,taken){const B=CFG.banco;
+return `<div class="card" id="pbox" style="margin-top:12px"><h3>Transferí tu aporte</h3><div class="bank"><div><label>Titular</label><b>${esc(B.titular)}</b></div><div><label>Alias</label><b>${esc(B.alias)}</b><button class="btn" style="margin-top:6px" data-c="${esc(B.alias)}" onclick="cp(this,this.dataset.c)">Copiar alias</button></div><div><label>CBU</label><b>${esc(B.cbu)}</b><button class="btn" style="margin-top:6px" data-c="${esc(B.cbu)}" onclick="cp(this,this.dataset.c)">Copiar CBU</button></div></div>
+<p class="mut">En el concepto poné tu DNI. Importe sugerido: <b>${money(amount)}</b> por período; podés aportar hasta ${money(CFG.max_periodo)}.</p>
+<h3 style="margin-top:14px">Períodos a abonar</h3><p class="mut" style="margin:0">Tocá los períodos que querés abonar (uno o más) y ajustá el importe de cada uno.</p>${perRows('u',amount,taken)}
+<div class="tot2"><span>Importe total</span><b id="u_t">$0</b></div><label>Forma de pago</label><input value="Transferencia" disabled>
+<label>Comprobante</label><p class="mut" style="margin:0 0 4px">Subí la imagen o captura de tu comprobante, puede ser (foto o PDF)</p><input id="uf" type="file" accept="image/*,application/pdf">
+<button class="btn p" onclick="upl('${dni}')">Enviar comprobante</button><div id="um2" class="mut" style="margin-top:8px"></div></div>`}
+async function upl(dni){const f=$('#uf').files[0],out=$('#um2'),s=perSel('u');
+if(s.err){out.textContent=s.err;return}if(!f){out.textContent='Elegí el comprobante';return}
+out.textContent='Enviando…';try{const data=await fileData(f);await call('POST','/pagos',{dni,periodos:s.L,archivo:data});
+const tt=s.L.reduce((a,x)=>a+x.importe,0);
+$('#pbox').innerHTML=`<div class="ok-end"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 style="margin:0 0 6px">Abonaste con éxito</h2><p style="margin:0">${s.L.map(x=>ml(x.periodo)).join(', ')}</p><p style="margin:4px 0 0">Importe total: <b>${money(tt)}</b> · Transferencia</p><p class="mut" style="margin:10px 0 14px">Recibimos tu comprobante. Administración lo va a controlar para confirmar que esté correcto.</p><button class="btn p" onclick="goHist('${dni}')">Ver mis aportes</button> <a class="btn" href="../">Volver al sitio de Salesianos</a></div>`;$('#pbox').scrollIntoView({behavior:'smooth',block:'center'})}
+catch(e){out.textContent=e.message||'No se pudo enviar'}}
+/* ---------- mis aportes (solo historial) y pagar aporte ---------- */
+function mis(){return `<h2>Mis aportes</h2><div class="card"><label>Ingresá tu DNI</label><input id="q" inputmode="numeric" autocomplete="off" placeholder="Solo números, hasta 9 dígitos" oninput="digits(this,9);look('h')"><div id="res"></div></div>`}
+function pagar(){return `<h2>Pagar aporte</h2><div class="card"><label>Ingresá tu DNI</label><input id="qp" inputmode="numeric" autocomplete="off" placeholder="Solo números, hasta 9 dígitos" oninput="digits(this,9);look('p')"><div id="resp"></div></div>`}
+const owedOf=pagos=>{const t={};pagos.forEach(p=>{if(p.estado==='Aprobado'||p.estado==='Pendiente')p.periodos.forEach(x=>t[x.periodo]=1)});const cur=CFG.hoy.slice(0,7);return CFG.periodos.filter(m=>m<=cur&&!t[m])};
+function look(m){clearTimeout(tm);tm=setTimeout(()=>lookNow(m),DEMO?0:400)}
+async function lookNow(m){const q=$(m==='p'?'#qp':'#q').value.replace(/\D/g,''),r=$(m==='p'?'#resp':'#res');if(!q){r.innerHTML='';return}
+let o;try{o=await call('POST','/estado',{dni:q})}catch(e){
+ r.innerHTML=e.status===404?`<div class="card nf"><h3>No encontramos tu DNI</h3><p class="mut" style="margin:0 0 10px">Todavía no estás inscripto. Inscribite para empezar a aportar.</p><button class="btn p" onclick="goReg('${q}')">Aportar</button></div>`:'<p class="mut">'+esc(e.message||'Error de conexión')+'</p>';return}
+const subs=(o.subcategorias||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join(''),head=`<p><b>${esc(o.nombre)}</b>${o.categoria?' · '+esc(o.categoria):''}</p>${subs?`<p style="margin:0 0 8px">${subs}</p>`:''}`,ow=owedOf(o.pagos);
+if(m==='p'){const taken={};o.pagos.forEach(p=>p.periodos.forEach(x=>{if(p.estado==='Aprobado')taken[x.periodo]='Aprobado';else if(p.estado==='Pendiente'&&!taken[x.periodo])taken[x.periodo]='Pendiente'}));
+ r.innerHTML=head+(ow.length?`<p class="mut">Pendiente de abonar: <b>${ow.map(ml).join(', ')}</b></p>`:'')+payBox(q,o.aporte_sugerido,taken);ow.forEach(x=>{const c=document.querySelector('.pc-u[value="'+x+'"]');if(c&&!c.disabled)c.checked=true});tot('u');return}
+const ap=o.pagos.filter(p=>p.estado==='Aprobado'),fe=ap.map(p=>p.fecha_pago).sort(),meses=[...new Set(ap.flatMap(p=>p.periodos.map(x=>x.periodo)))].sort(),tp=ap.reduce((a,p)=>a+p.importe_total,0);
+r.innerHTML=head+(ow.length?`<div class="card owe"><h3>Tenés períodos pendientes de abonar</h3><p style="margin:0 0 10px"><b>${ow.map(ml).join(', ')}</b></p><button class="btn p" onclick="goPay('${q}')">Abonar ahora</button></div>`:'<div class="card"><p class="okline" style="margin:0 0 4px">✓ Estás al día con tus aportes</p><p class="mut" style="margin:0 0 12px">¡Gracias por sumarte! Ya podés volver al sitio de Salesianos.</p><a class="btn p" href="../">Volver al sitio de Salesianos</a></div>')
++(ap.length?`<div class="grid" style="margin:10px 0"><div class="card"><div class="mut">Fecha de primer pago</div><div class="v">${fd(fe[0])}</div></div><div class="card"><div class="mut">Fecha de último pago</div><div class="v">${fd(fe[fe.length-1])}</div></div><div class="card"><div class="mut">Períodos abonados</div><div class="v">${meses.length}</div><div class="mut">${meses.map(ml).join(', ')}</div></div><div class="card"><div class="mut">Total abonado</div><div class="v">${money(tp)}</div></div></div>`:'<p class="mut">Todavía no tenés pagos confirmados.</p>')
++`<h3 style="margin:14px 0 6px">Detalle de pagos</h3>${o.pagos.map(p=>`<div class="pi"><div class="pt"><b>${fd(p.fecha_pago)}</b>${chip(p.estado)}</div><div>${p.periodos.map(x=>ml(x.periodo)).join(', ')}</div><div class="mut">${esc(p.forma_pago)} · ${[...new Set(p.periodos.map(x=>x.importe))].length===1?money(p.periodos[0].importe)+' c/u':p.periodos.map(x=>MES[+x.periodo.slice(5)-1]+': '+money(x.importe)).join(' · ')}</div><div>Total: <b>${money(p.importe_total)}</b></div>${p.estado==='Rechazado'&&p.nota?'<div class="mut">Motivo: '+esc(p.nota)+'</div>':''}</div>`).join('')||'<p class="mut">Todavía no hay pagos cargados</p>'}`}
+function goReg(dni){PRE=dni;view='insc';draw();window.scrollTo({top:0,behavior:'smooth'})}
+function goPay(dni){view='pag';draw();$('#qp').value=dni;lookNow('p')}
+function goHist(dni){view='mis';draw();$('#q').value=dni;lookNow('h')}
+/* ---------- inicio ---------- */
+(async()=>{try{CFG=await call('GET','/config')}catch(e){DEMO=true;CFG=await call('GET','/config')}draw()})();
+</script></body></html>

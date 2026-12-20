@@ -1,0 +1,26 @@
+name: Actualizar novedades desde Instagram
+on:
+  schedule:
+    - cron: "0 13 * * *"   # todos los días (hora UTC)
+  workflow_dispatch:        # también se puede ejecutar a mano desde la pestaña Actions
+permissions:
+  contents: write
+jobs:
+  novedades:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Generar novedades.json
+        run: python scripts/instagram_news.py
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      - name: Guardar cambios
+        run: |
+          git config user.name "novedades-bot"
+          git config user.email "novedades-bot@users.noreply.github.com"
+          git add novedades.json assets/news
+          git diff --cached --quiet || (git commit -m "Actualizar novedades desde Instagram" && git push)
