@@ -3,7 +3,7 @@
    Pegá entre las comillas la dirección de tu Apps Script
    (Implementar > Administrar implementaciones > URL de la aplicación web, termina en /exec)
    ============================================================ */
-window.GAS_URL = 'https://script.google.com/macros/s/AKfycbyU9VjaRN-Q-HH1WmiPASqA7qFhka3JdmMZLMyUQiNAPI9IOojGZmS1wJyk2jUAkdlN4Q/exec';
+window.GAS_URL = 'https://script.google.com/macros/s/AKfycbzuiujRO8mUDEZXoGo6WADHKkgPerGK2c1n-KiuUpWYGupN4CENUwWZBHcIkdi5WA2Mkw/exec';
 
 /* Conector con Apps Script: devuelve algo equivalente a una respuesta fetch */
 async function gas(method, path, body, token) {
