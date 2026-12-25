@@ -1,0 +1,2 @@
+Guardá acá las fotos de los productos nuevos de la tienda (JPG, cuadradas de unos 800x800 px, hasta 300 KB, sin espacios ni tildes en el nombre).
+Después, en Administración > Tienda > Editar, en «Imágenes» escribí: assets/tienda/nombre-de-la-foto.jpg

@@ -455,3 +455,50 @@ function crearAdministradorManual() {
   catch (e) { throw new Error(e && e.msg ? e.msg : String(e)); }
 }
 function recordatorioMensual() { enviarRecordatorios(mesActual()); }
+
+/* ==========================================================================
+   TIENDA (agregado): productos, precios, talles y disponibilidad
+   Hoja nueva "Tienda" (se crea desde Administración > Tienda). No toca nada de lo anterior.
+   ========================================================================== */
+const TALLES = ['6', '8', '10', '12', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'];
+COLS.Tienda = ['id', 'nombre', 'categoria', 'precio', 'descripcion', 'talles', 'agotados', 'guia', 'imagenes', 'destacado', 'numero', 'disponible', 'visible', 'orden'];
+const lista = (v) => String(v == null ? '' : v).split(',').map((s) => s.trim()).filter(Boolean);
+const tiendaObj = (x) => ({ id: Number(x.id), nombre: x.nombre, categoria: x.categoria, precio: Number(x.precio), descripcion: x.descripcion, talles: lista(x.talles), agotados: lista(x.agotados), guia: x.guia || '', imagenes: String(x.imagenes || '').split('|').map((s) => s.trim()).filter(Boolean), destacado: x.destacado || '', numero: esTrue(x.numero), disponible: esTrue(x.disponible), visible: esTrue(x.visible), orden: Number(x.orden) || 0 });
+/* La tienda está "iniciada" cuando existe la hoja Tienda Y se marcó en Config (así, volver a ejecutar configurarSistema no la vacía ni la rompe) */
+const tiendaIniciada = () => !!SpreadsheetApp.getActive().getSheetByName('Tienda') && leer('Config').some((r) => r.clave === 'tienda_iniciada' && r.valor === '1');
+const tiendaOrden = (a, b) => (a.orden - b.orden) || (a.id - b.id);
+function camposTienda(b) {
+  const nombre = limpio(b.nombre, 80); if (nombre.length < 2) throw bad('El nombre debe tener entre 2 y 80 letras');
+  const categoria = limpio(b.categoria, 30); if (categoria.length < 2) throw bad('Escribí la categoría (por ejemplo: Camisetas)');
+  const precio = Number(b.precio); if (!Number.isInteger(precio) || precio < 1 || precio > 1000000) throw bad('El precio debe ser un número entero entre $1 y $1.000.000');
+  const pedidos = (Array.isArray(b.talles) ? b.talles : []).map(String), talles = TALLES.filter((t) => pedidos.indexOf(t) >= 0);
+  if (!talles.length) throw bad('Elegí al menos un talle');
+  const ago = (Array.isArray(b.agotados) ? b.agotados : []).map(String), agotados = talles.filter((t) => ago.indexOf(t) >= 0);
+  const guia = String(b.guia || ''); if (['', 'cam', 'cam4', 'short'].indexOf(guia) < 0) throw bad('Guía de talles inválida');
+  const imgs = (Array.isArray(b.imagenes) ? b.imagenes : []).map((s) => String(s).trim()).filter(Boolean);
+  if (imgs.length > 6) throw bad('Hasta 6 imágenes por producto');
+  imgs.forEach((u) => { if (u.indexOf('..') >= 0 || !/^(@[A-Za-z0-9_-]{1,30}|assets\/[A-Za-z0-9._\/-]{1,120}|https:\/\/[^\s|]{4,300})$/.test(u)) throw bad('Imagen inválida: ' + u.slice(0, 40)); });
+  const orden = Number(b.orden);
+  return { nombre: nombre, categoria: categoria, precio: precio, descripcion: limpio(b.descripcion, 500), talles: talles.join(','), agotados: agotados.join(','), guia: guia, imagenes: imgs.join('|'), destacado: limpio(b.destacado, 30), numero: b.numero === false ? 'false' : 'true', disponible: b.disponible === false ? 'false' : 'true', visible: b.visible === false ? 'false' : 'true', orden: Number.isInteger(orden) && orden >= 0 && orden <= 999 ? orden : 99 };
+}
+function hojaTienda() { if (!tiendaIniciada()) throw bad('Primero cargá los productos actuales desde Administración > Tienda'); }
+ruta('GET', '/public/tienda', () => (tiendaIniciada() ? { iniciada: true, productos: leer('Tienda').map(tiendaObj).filter((p) => p.visible).sort(tiendaOrden) } : { iniciada: false, productos: [] }));
+ruta('GET', '/admin/tienda', () => (tiendaIniciada() ? { iniciada: true, productos: leer('Tienda').map(tiendaObj).sort(tiendaOrden) } : { iniciada: false, productos: [] }));
+ruta('POST', '/admin/tienda/iniciar', (c) => {
+  const ss = SpreadsheetApp.getActive(); let s = ss.getSheetByName('Tienda');
+  if (!s) { s = ss.insertSheet('Tienda'); s.getRange(1, 1, s.getMaxRows(), COLS.Tienda.length).setNumberFormat('@'); s.getRange(1, 1, 1, COLS.Tienda.length).setValues([COLS.Tienda]).setFontWeight('bold'); s.setFrozenRows(1); }
+  if (s.getLastRow() > 1) { setCfg('tienda_iniciada', '1'); return { cargados: 0 }; }
+  const base = '6,8,10,12,S,M,L,XL,2XL,3XL';
+  [['Camiseta Salesianos Blanca', 'Camisetas', 33000, 'Camiseta oficial de juego en blanco, con el escudo de Salesianos. Podés pedirla con tu nombre y número de camiseta.', base, 'cam', '@blanca', '★ MÁS ELEGIDA', 'true', 1],
+    ['Short Salesianos', 'Shorts', 29000, 'Short oficial de juego en negro, con detalles en rosa y azul y el escudo de Salesianos. Podés pedirlo con número.', base, 'short', '@short', '', 'true', 2],
+    ['Camiseta Salesianos Premach', 'Camisetas', 20000, 'Camiseta Premach en negro, con el escudo de Salesianos y la frase “Más que un equipo, una comunidad” en la espalda. Podés pedirla con tu nombre.', base + ',4XL', 'cam4', '@premach', '', 'false', 3]
+  ].forEach((p, i) => insertar('Tienda', { id: i + 1, nombre: p[0], categoria: p[1], precio: p[2], descripcion: p[3], talles: p[4], agotados: '', guia: p[5], imagenes: p[6], destacado: p[7], numero: p[8], disponible: 'true', visible: 'true', orden: p[9] }));
+  setCfg('tienda_iniciada', '1'); audit('tienda_iniciar', null, c.u.usuario); return { cargados: 3 };
+});
+ruta('POST', '/admin/tienda', (c) => { hojaTienda(); const o = camposTienda(c.b); o.id = nuevoId('Tienda'); insertar('Tienda', o); audit('tienda_crear', { id: o.id, nombre: o.nombre }, c.u.usuario); return { status: 201, id: o.id }; });
+ruta('PUT', '/admin/tienda/(\\d+)', (c) => {
+  hojaTienda(); const x = leer('Tienda').filter((r) => String(r.id) === c.g[0])[0]; if (!x) throw err(404, 'Producto no encontrado');
+  const antes = tiendaObj(x), o = camposTienda(c.b); Object.assign(x, o); guardar('Tienda', x);
+  audit('tienda_editar', { id: antes.id, nombre: o.nombre, precio_antes: antes.precio, precio: o.precio, disponible: o.disponible === 'true', visible: o.visible === 'true' }, c.u.usuario); return {};
+});
+ruta('DELETE', '/admin/tienda/(\\d+)', (c) => { hojaTienda(); const x = leer('Tienda').filter((r) => String(r.id) === c.g[0])[0]; if (!x) throw err(404, 'Producto no encontrado'); borrar('Tienda', x); audit('tienda_eliminar', { id: Number(x.id), nombre: x.nombre }, c.u.usuario); return {}; });
