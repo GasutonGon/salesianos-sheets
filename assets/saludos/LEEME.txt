@@ -1,7 +1,9 @@
-Saludos y avisos de la página (ordenados por carpeta).
+Mensajes que aparecen al abrir la página (ordenados por carpeta).
 
-- felices-fiestas-2027.jpg  (cuadrada 1080x1080): es la que aparece al abrir la página y sirve para publicar en Instagram y WhatsApp.
-- felices-fiestas-2027-historia.jpg  (vertical 1080x1920): para historias de Instagram y estados de WhatsApp.
+- ayudemos-formosa.jpg  (1080x1080): campaña solidaria por el temporal de El Niño. Aparece primero, y también en la sección «Ayudemos a Formosa».
+- ayudemos-formosa-historia.jpg  (1080x1920): la misma, para historias de Instagram y estados de WhatsApp.
+- felices-fiestas-2027.jpg  (1024x1024) y felices-fiestas-2027-historia.jpg  (1080x1920): saludo de fin de año.
 
-Para un próximo saludo (Día del Niño, aniversario, etc.): guardá la imagen nueva en esta carpeta y cambiá los datos S={id, img, desde, hasta} del bloque «Saludo» al final de index.html.
-Para ver el saludo aunque ya lo hayas cerrado: abrí la página con  ?saludo=1  al final de la dirección.
+Cada mensaje tiene su fechas (desde / hasta) en el bloque SL al final de index.html. Pasada la fecha, desaparece solo (la ventana y la sección Ayuda).
+Para sumar un mensaje nuevo: guardá la imagen acá y agregá un objeto a la lista SL.
+Para ver todos los mensajes aunque ya los hayas cerrado: abrí la página con  ?saludo=1  al final de la dirección.
